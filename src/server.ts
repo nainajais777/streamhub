@@ -11,7 +11,7 @@ import { commentsRouter } from "./routes/comments.js";
 import { reactionsRouter } from "./routes/reactions.js";
 import { reportsRouter } from "./routes/reports.js";
 import { adminRouter } from "./routes/admin.js";
-
+import { categoriesRouter } from "./routes/categories.js";
 const app = express();
 
 app.use(cors({
@@ -35,6 +35,7 @@ app.use("/api/comments", commentsRouter);
 app.use("/api/reactions", reactionsRouter);
 app.use("/api/reports", reportsRouter);
 app.use("/api/admin", adminRouter);
+app.use("/api/categories", categoriesRouter);
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
