@@ -2,9 +2,10 @@ import { Router } from "express";
 import { db } from "../db/index.js";
 //import { moderationReports } from "../db/schema.js";
 //import { eq, and, desc } from "drizzle-orm";
-import { moderationReports, platformBans, users, sessions } from "../db/schema.js";
+//import { moderationReports, platformBans, users, sessions } from "../db/schema.js";
 import { eq, and, desc, isNull } from "drizzle-orm";
 import { requireAuth, requireAdmin } from "../middleware/auth.js";
+import { moderationReports, platformBans, users, sessions, categories } from "../db/schema.js";
 
 export const adminRouter = Router();
 
@@ -135,4 +136,23 @@ adminRouter.patch("/bans/:id/lift", async (req: any, res) => {
     return res.status(409).json({ error: "Ban already lifted" });
   }
   res.json(lifted);
+});
+
+adminRouter.post("/categories", async (req, res) => {
+  const name = String(req.body?.name ?? "").trim();
+
+  if (!name || name.length > 50) {
+    return res.status(400).json({ error: "name is required (max 50 characters)" });
+  }
+
+  try {
+    const [created] = await db.insert(categories).values({ name }).returning();
+    res.status(201).json(created);
+  } catch (err: any) {
+    const code = err.code || err.cause?.code;
+    if (code === "23505") {
+      return res.status(409).json({ error: "Category already exists" });
+    }
+    res.status(500).json({ error: "Something went wrong" });
+  }
 });
