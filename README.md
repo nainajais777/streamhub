@@ -116,10 +116,24 @@ HLS output are also not built.
   request bytes. A re-serialized copy of the same JSON is not guaranteed
   to be byte-identical.
 
+## Tests
+Automated integration tests (Vitest) currently cover admin access control
+(`401` for anonymous, `403` for a normal user, `200` for an admin). All other
+features were verified manually with `curl` against a local database.
+
+To run them, start the dev server (`npm run dev`), then `npm test`. The tests hit
+the running API and expect the local dev accounts used in `tests/admin.test.ts`
+to exist.
+
 ## Setup
 
 Requires Node.js, Docker, and `ffmpeg` on your PATH (for transcoding).
 
+```bash
+git clone https://github.com/nainajais777/streamhub.git
+cd streamhub
+npm install
+```
 Create a `.env` file in the project root with these variables (use your own values):
 
 ```
