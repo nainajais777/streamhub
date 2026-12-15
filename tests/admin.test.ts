@@ -39,3 +39,10 @@ describe("admin access control", () => {
     expect(Array.isArray(await res.json())).toBe(true);
   });
 });
+describe("categories", () => {
+  it("lists categories publicly without login", async () => {
+    const res = await fetch(`${BASE}/api/categories`);
+    expect(res.status).toBe(200);
+    expect(Array.isArray(await res.json())).toBe(true);
+  });
+});
